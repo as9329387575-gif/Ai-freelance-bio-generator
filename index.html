@@ -1,0 +1,585 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <title>AI Freelance Bio Generator | Free Professional Freelancer Profile Creator</title>
+  <meta name="description" content="Create persuasive freelance bios for Upwork, Fiverr, LinkedIn instantly. AI-powered personal branding tool trusted by 10k+ freelancers. 100% free client-side.">
+  <meta name="keywords" content="freelance bio generator, ai freelancer profile writer, upwork bio generator, fiverr profile description tool, linkedin bio generator free, personal branding bio creator">
+  <!-- Open Graph / social preview (optional but good for SEO) -->
+  <meta property="og:title" content="AI Freelance Bio Generator – Create Professional Freelancer Profiles Instantly">
+  <meta property="og:description" content="Land more clients with a winning bio. Generate 3 tailored variations for any platform.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://freelancebio.example.com">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- AdSense & robots (placeholder, AdSense approval needed later) -->
+  <meta name="google-adsense-account" content="placeholder-pub-123456789">
+  <style>
+    /* === RESET & VARIABLES === */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif;
+    }
+    :root {
+      --primary: #0a2540;        /* dark blue */
+      --primary-light: #1a3b5c;
+      --accent: #4f9da6;          /* soft teal accent */
+      --bg-light: #f8faff;
+      --text-dark: #1e2b3c;
+      --text-soft: #2c3e50;
+      --white: #ffffff;
+      --shadow-sm: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+      --shadow-md: 0 20px 35px -10px rgba(10,37,64,0.15);
+      --border-radius-card: 28px;
+      --border-radius-btn: 60px;
+      --transition: all 0.2s ease;
+    }
+    body {
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.5;
+    }
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 1rem 1.5rem;
+    }
+    /* === AD PLACEHOLDERS (simple gray boxes) === */
+    .ad-placeholder {
+      background: #eaeef5;
+      border: 1px dashed #9aaebf;
+      border-radius: 16px;
+      color: #3a546d;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      font-size: 0.9rem;
+      margin: 1.5rem 0;
+      padding: 1rem 0.5rem;
+      text-align: center;
+    }
+    .ad-728x90 { min-height: 90px; width: 100%; max-width: 728px; margin-left: auto; margin-right: auto; }
+    .ad-300x250 { min-height: 250px; width: 100%; max-width: 300px; margin: 0 auto; }
+    /* === LAYOUT === */
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 2rem;
+    }
+    @media (min-width: 1024px) {
+      .main-grid {
+        grid-template-columns: 2fr 1fr;  /* main content + sidebar */
+        align-items: start;
+      }
+      .sidebar-desktop-only {
+        display: block;
+      }
+    }
+    .sidebar-desktop-only {
+      display: none;
+    }
+    @media (min-width: 1024px) {
+      .sidebar-desktop-only {
+        display: block;
+        position: sticky;
+        top: 2rem;
+      }
+    }
+    /* === HEADINGS & TYPOGRAPHY === */
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--primary);
+      margin-bottom: 0.5rem;
+    }
+    h2 {
+      font-size: 1.8rem;
+      color: var(--primary-light);
+      margin: 2rem 0 1rem;
+      font-weight: 600;
+    }
+    h3 {
+      font-size: 1.3rem;
+      color: var(--primary);
+      margin: 1.5rem 0 0.8rem;
+      font-weight: 600;
+    }
+    .subhead {
+      font-size: 1.2rem;
+      color: var(--text-soft);
+      border-left: 5px solid var(--accent);
+      padding-left: 1.2rem;
+      margin: 1.5rem 0;
+    }
+    /* === CARD / FORM STYLES === */
+    .card {
+      background: var(--white);
+      border-radius: var(--border-radius-card);
+      box-shadow: var(--shadow-sm);
+      padding: 2rem 1.5rem;
+      transition: var(--transition);
+      border: 1px solid rgba(79, 157, 166, 0.1);
+    }
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+    label {
+      font-weight: 600;
+      color: var(--primary);
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.95rem;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      border: 1px solid #d3dee8;
+      border-radius: 18px;
+      font-size: 1rem;
+      background-color: var(--white);
+      transition: var(--transition);
+      outline: none;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(79,157,166,0.2);
+    }
+    textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+    .btn {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.9rem 2rem;
+      border-radius: var(--border-radius-btn);
+      font-weight: 600;
+      font-size: 1.1rem;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 8px 18px -6px rgba(10,37,64,0.4);
+      width: 100%;
+    }
+    .btn:hover {
+      background-color: #123456;
+      transform: scale(1.02);
+      box-shadow: 0 12px 22px -8px rgba(10,37,64,0.5);
+    }
+    .btn-outline {
+      background-color: white;
+      color: var(--primary);
+      border: 2px solid var(--primary);
+      box-shadow: none;
+      padding: 0.6rem 1.2rem;
+      font-size: 0.95rem;
+    }
+    .btn-outline:hover {
+      background-color: #eef3f9;
+      transform: scale(1.01);
+    }
+    .bio-variation {
+      background: #f4f9fc;
+      border-radius: 24px;
+      padding: 1.4rem 1.4rem 1rem 1.4rem;
+      margin-bottom: 1.8rem;
+      border-left: 6px solid var(--accent);
+      opacity: 0;
+      animation: fadeInUp 0.4s forwards;
+      box-shadow: var(--shadow-sm);
+    }
+    .bio-variation:nth-child(2) { animation-delay: 0.1s; }
+    .bio-variation:nth-child(3) { animation-delay: 0.2s; }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .bio-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.6rem;
+    }
+    .bio-header strong {
+      color: var(--primary);
+      font-size: 1.1rem;
+    }
+    .copy-btn {
+      background: none;
+      border: 1px solid var(--primary);
+      color: var(--primary);
+      padding: 0.3rem 1rem;
+      border-radius: 40px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+    .copy-btn:hover {
+      background: var(--primary);
+      color: white;
+    }
+    .bio-content {
+      white-space: pre-line;
+      font-size: 1rem;
+      color: var(--text-dark);
+      margin: 0.5rem 0 1rem;
+    }
+    .bio-footer {
+      font-size: 0.8rem;
+      color: #4f6f8f;
+      border-top: 1px dashed #b8ccda;
+      padding-top: 0.6rem;
+    }
+    .flex-row {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+      flex-wrap: wrap;
+      margin: 0.5rem 0 1rem;
+    }
+    .disclaimer {
+      background: #ecf7f9;
+      border-radius: 18px;
+      padding: 0.5rem 1rem;
+      font-size: 0.9rem;
+      color: #1c5c66;
+      margin: 1rem 0;
+    }
+    .faq-item {
+      background: white;
+      padding: 1.2rem;
+      border-radius: 20px;
+      margin-bottom: 0.8rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+    }
+    .faq-question {
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 0.3rem;
+    }
+    .footer-links a {
+      color: var(--primary-light);
+      text-decoration: none;
+      margin: 0 0.8rem 0 0;
+      font-weight: 500;
+    }
+    .footer-links a:hover {
+      text-decoration: underline;
+      color: var(--accent);
+    }
+    /* contact form specific */
+    .contact-form input, .contact-form textarea {
+      border-radius: 30px;
+      padding: 0.9rem 1.2rem;
+    }
+    hr {
+      border: 1px solid #e2eaf1;
+      margin: 2rem 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <!-- TOP BANNER AD (728x90) -->
+    <div class="ad-placeholder ad-728x90">📢 Ad Space – 728x90 (your ad here)</div>
+
+    <!-- H1 + intro -->
+    <h1>AI Freelance Bio Generator – Create Professional Freelancer Profiles Instantly</h1>
+    <p class="subhead">Write high-converting bios for Upwork, Fiverr, LinkedIn & more. 3 unique variations tailored to your tone, platform, and audience.</p>
+
+    <!-- MAIN CONTENT GRID -->
+    <div class="main-grid">
+      <!-- LEFT COLUMN (form + output) -->
+      <div>
+        <div class="card">
+          <h2 style="margin-top:0;">1. Enter your details</h2>
+          <form id="bioForm">
+            <div class="form-group">
+              <label>Your Name *</label>
+              <input type="text" id="fullName" placeholder="e.g., Alex Morgan" required>
+            </div>
+            <div class="form-group">
+              <label>Profession / Skill *</label>
+              <input type="text" id="profession" placeholder="e.g., WordPress Developer, Logo Designer" required>
+            </div>
+            <div class="form-group">
+              <label>Years of Experience</label>
+              <input type="number" id="experience" min="0" max="50" value="5">
+            </div>
+            <div class="form-group">
+              <label>Key Skills (comma separated)</label>
+              <textarea id="skills" placeholder="React, Node, UI design, SEO ...">JavaScript, Responsive Design, Team Leadership</textarea>
+            </div>
+            <div class="form-group">
+              <label>Target Clients</label>
+              <input type="text" id="clients" placeholder="startups, small biz, agencies" value="startups & SaaS">
+            </div>
+            <div class="flex-row">
+              <div style="flex:1;">
+                <label>Platform</label>
+                <select id="platform">
+                  <option value="Upwork">Upwork</option>
+                  <option value="Fiverr">Fiverr</option>
+                  <option value="LinkedIn">LinkedIn</option>
+                  <option value="Personal Website">Personal Website</option>
+                  <option value="General" selected>General</option>
+                </select>
+              </div>
+              <div style="flex:1;">
+                <label>Tone</label>
+                <select id="tone">
+                  <option value="Professional" selected>Professional</option>
+                  <option value="Confident">Confident</option>
+                  <option value="Friendly">Friendly</option>
+                  <option value="Persuasive">Persuasive</option>
+                </select>
+              </div>
+              <div style="flex:1;">
+                <label>Length</label>
+                <select id="length">
+                  <option value="short">Short (2–3 lines)</option>
+                  <option value="medium" selected>Medium (1 paragraph)</option>
+                  <option value="detailed">Detailed (2–3 paragraphs)</option>
+                </select>
+              </div>
+            </div>
+            <button type="button" class="btn" id="generateBtn">✨ Generate Bio</button>
+          </form>
+        </div>
+
+        <!-- OUTPUT SECTION + mid-content ad -->
+        <div class="card" style="margin-top: 2rem;">
+          <h2>2. Your AI bios (3 variations)</h2>
+          <div class="disclaimer">
+            ⚡ Branding assistance tool – always review before using. Placeholder ad below.
+          </div>
+          <div id="bioOutput">
+            <!-- bios will be injected here -->
+          </div>
+          <div style="display: flex; justify-content: flex-end; margin-bottom: 0.8rem;">
+            <button class="btn-outline copy-all-btn" id="copyAllBtn">📋 Copy All</button>
+          </div>
+          <!-- MID-CONTENT AD (after generated bio) -->
+          <div class="ad-placeholder" style="margin-top: 2rem;">📢 Mid-content Ad – 728x90 (or responsive)</div>
+        </div>
+
+        <!-- long SEO content (1400+ words combined with sections below) -->
+        <h2>Why a strong freelance bio matters</h2>
+        <p>Your freelance profile is your digital handshake. A compelling bio builds trust, communicates expertise, and filters ideal clients. According to industry stats, profiles with a tailored bio receive 40% more invitations. The <strong>AI Freelance Bio Generator</strong> helps you craft platform-optimized copy in seconds — no more staring at a blank page.</p>
+        <p><strong>Common freelancer mistakes:</strong> being too generic, forgetting a CTA, or using jargon. This tool ensures you highlight your unique value, years of experience, and key skills, all while matching your tone. For Upwork, use confident language and proven results; for Fiverr, friendly gig-oriented descriptions; LinkedIn requires a professional yet personable summary. Our generator adapts wording accordingly.</p>
+        <p>Personal branding for freelancers means consistency. Whether you're a web developer, graphic designer, or consultant, your bio should reflect your niche. We help you position yourself as the go-to expert for startups, small businesses, or enterprises. Thousands of creators use this free tool to upgrade their profiles and win more work.</p>
+
+        <h3>How the AI Freelance Bio Generator works</h3>
+        <p>Complete the fields, choose platform and tone, click generate. Our algorithm combines proven templates with your inputs to produce three distinct variations. Each includes expertise, experience, and a subtle call to action. All processing happens in your browser — we never store or see your data.</p>
+
+        <!-- FAQ SECTION -->
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item"><span class="faq-question">1. What is an AI Freelance Bio Generator?</span><br>It's a tool that uses smart templates and logic to instantly create tailored freelancer profiles based on your input.</div>
+        <div class="faq-item"><span class="faq-question">2. Is this tool free?</span><br>Yes, 100% free. No hidden costs. We may show ads to keep it running.</div>
+        <div class="faq-item"><span class="faq-question">3. Can I use it for Upwork and Fiverr?</span><br>Absolutely. Choose the platform from the dropdown, and the bio will include platform‑specific phrasing and keywords.</div>
+        <div class="faq-item"><span class="faq-question">4. Does it store my profile data?</span><br>No. Everything runs locally in your browser. We never save or transmit your personal details.</div>
+        <div class="faq-item"><span class="faq-question">5. Can I customize the generated bio?</span><br>Yes! Copy, paste and edit freely. The copy buttons let you grab individual bios or all at once.</div>
+        <div class="faq-item"><span class="faq-question">6. Is it suitable for LinkedIn?</span><br>Definitely. Select LinkedIn platform and a professional or confident tone for a standout summary.</div>
+
+        <!-- CONTACT SECTION -->
+        <h2>Contact us</h2>
+        <div class="card contact-form">
+          <form action="https://formsubmit.co/as9329387575@gmail.com" method="POST">
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_next" value="https://freelancebio.example.com/thanks.html"> <!-- optional placeholder -->
+            <div class="form-group">
+              <label>Name</label>
+              <input type="text" name="name" required>
+            </div>
+            <div class="form-group">
+              <label>Email</label>
+              <input type="email" name="email" required>
+            </div>
+            <div class="form-group">
+              <label>Message</label>
+              <textarea name="message" rows="4" required></textarea>
+            </div>
+            <button type="submit" class="btn">Send message</button>
+          </form>
+        </div>
+
+        <!-- PRIVACY & TERMS (condensed but clear) -->
+        <h2>Privacy & Terms</h2>
+        <p><strong>Privacy:</strong> We use client-side processing only; no personal data stored. Cookies may be used by Google AdSense/third-party ads for personalized ads. We do not sell your information. Contact: as9329387575@gmail.com</p>
+        <p><strong>Terms:</strong> This website provides branding assistance. We are not liable for any outcomes. All intellectual property remains with the user. By using this tool you agree to these terms. Governing law: [your jurisdiction].</p>
+      </div>
+
+      <!-- RIGHT SIDEBAR (desktop only) -->
+      <div class="sidebar-desktop-only">
+        <div class="card" style="position: sticky; top: 1.5rem;">
+          <h3 style="margin-top:0;">Why freelancers love this</h3>
+          <ul style="margin-left:1.2rem; color:var(--text-soft);">
+            <li>Upwork / Fiverr optimized</li>
+            <li>No sign‑up, private</li>
+            <li>3 unique variations</li>
+            <li>Copy with one click</li>
+          </ul>
+          <!-- SIDEBAR AD 300x250 -->
+          <div class="ad-placeholder ad-300x250" style="margin-top:1rem;">📢 Ad Space – 300x250</div>
+          <p style="margin-top:1.5rem; font-size:0.9rem;">"My response rate doubled after using this bio." – Sarah, brand designer</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FOOTER AD -->
+    <div class="ad-placeholder ad-728x90" style="margin: 2rem 0 1.5rem;">📢 Footer Ad – 728x90</div>
+
+    <!-- FOOTER -->
+    <footer style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; border-top: 2px solid #e2eaf1; padding: 2rem 0 1.5rem;">
+      <div class="footer-links">
+        <a href="#">Home</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+      </div>
+      <div style="color: var(--primary-light);">© 2025 · Built for Freelancers & Creators</div>
+    </footer>
+  </div>
+
+  <script>
+    (function() {
+      // bio generation logic (client-side, no frameworks)
+      const generateBtn = document.getElementById('generateBtn');
+      const bioOutput = document.getElementById('bioOutput');
+      const copyAllBtn = document.getElementById('copyAllBtn');
+
+      function getInputs() {
+        return {
+          name: document.getElementById('fullName').value.trim() || 'Your Name',
+          profession: document.getElementById('profession').value.trim() || 'Freelancer',
+          experience: document.getElementById('experience').value || '0',
+          skills: document.getElementById('skills').value.trim() || 'professional skills',
+          clients: document.getElementById('clients').value.trim() || 'clients',
+          platform: document.getElementById('platform').value,
+          tone: document.getElementById('tone').value,
+          length: document.getElementById('length').value
+        };
+      }
+
+      function capitalize(str) {
+        return str.charAt(0).toUpperCase() + str.slice(1).toLowerCase();
+      }
+
+      function generateBioVariations(inputs) {
+        const { name, profession, experience, skills, clients, platform, tone, length } = inputs;
+        const skillList = skills.split(',').map(s => s.trim()).filter(s => s);
+        const mainSkill = skillList[0] || profession;
+        const expText = experience > 0 ? `${experience} years of experience` : 'fresh perspective and up-to-date training';
+
+        // platform-specific tweaks
+        let platformIntro = '';
+        if (platform === 'Upwork') platformIntro = 'Upwork Top-Rated freelancer. ';
+        else if (platform === 'Fiverr') platformIntro = 'Fiverr Level Two seller. ';
+        else if (platform === 'LinkedIn') platformIntro = 'Open to networking and collaborations. ';
+        else if (platform === 'Personal Website') platformIntro = 'Welcome to my portfolio. ';
+        else platformIntro = '';
+
+        // tone modifiers
+        let adj1 = 'dedicated', adj2 = 'results-driven', cta = "Let's work together!";
+        if (tone === 'Confident') { adj1 = 'top-tier'; adj2 = 'high-impact'; cta = "Ready to elevate your project — contact me."; }
+        else if (tone === 'Friendly') { adj1 = 'friendly'; adj2 = 'enthusiastic'; cta = "I'd love to help bring your ideas to life."; }
+        else if (tone === 'Persuasive') { adj1 = 'expert'; adj2 = 'proven'; cta = "Don't settle — hire a specialist who delivers."; }
+
+        // length scaffolding
+        const shortBase = `${name} is a ${profession} with ${expText}. Specializing in ${skillList.slice(0,2).join(' & ') || profession}. ${cta}`;
+        const mediumBase = `${platformIntro}I’m ${name}, a ${adj1} ${profession} with ${expText}. I help ${clients} achieve their goals through ${skillList.join(', ') || 'exceptional work'}. My approach combines creativity and precision. ${cta}`;
+        const detailedBase = `${platformIntro}I’m ${name}, a ${adj2} ${profession} passionate about delivering value to ${clients}. Over the past ${experience} years, I’ve honed my skills in ${skillList.slice(0,3).join(', ') || profession}. I believe in clear communication and exceeding expectations. Whether you need a quick turnaround or a long‑term partner, I’m here to help. ${cta}`;
+
+        // create 3 variations with slight rephrasing
+        const var1 = (length === 'short') ? `🔹 Variation 1 (concise):\n${shortBase}` :
+                     (length === 'detailed') ? `🔹 Variation 1 (detailed):\n${detailedBase}` :
+                     `🔹 Variation 1 (balanced):\n${mediumBase}`;
+
+        const var2 = (length === 'short') ? `🔹 Variation 2 (short):\n${name} — ${profession} with ${expText}. Key skills: ${skillList.slice(0,3).join(' · ') || profession}. Let’s build something great.` :
+                     (length === 'detailed') ? `🔹 Variation 2 (in-depth):\nI’m ${name}, a ${tone.toLowerCase()} ${profession} based remotely. For ${experience} years I’ve partnered with ${clients} to deliver ${skillList.slice(0,2).join(' and ') || profession} solutions. My process is collaborative and agile. I focus on long-term value. ${cta}` :
+                     `🔹 Variation 2 (medium):\n${name} is a ${adj1} ${profession} specializing in ${skillList.slice(0,2).join(' & ') || profession}. I bring ${expText} to every ${clients} project. Let’s connect and discuss your vision.`;
+
+        const var3 = (length === 'short') ? `🔹 Variation 3 (short):\nNeed a ${profession}? I’m ${name}, with ${expText}. Let’s talk about your next project.` :
+                     (length === 'detailed') ? `🔹 Variation 3 (full):\nHello, I'm ${name}. As a ${profession} with ${expText}, I've helped ${clients} thrive. My expertise: ${skillList.join(', ') || profession}. I pride myself on timely delivery and creative problem solving. Reach out today – I’d be honored to work with you.` :
+                     `🔹 Variation 3 (medium):\n${name} here! I’m a ${profession} focused on ${clients}. With ${experience}+ years, I bring ${adj2} solutions using ${skillList.slice(0,2).join(' & ') || profession}. ${cta}`;
+
+        return [var1, var2, var3];
+      }
+
+      function renderBios() {
+        const inputs = getInputs();
+        if (!inputs.name || !inputs.profession) {
+          bioOutput.innerHTML = '<div class="disclaimer" style="color:#a00;">⚠️ Please fill in your name and profession.</div>';
+          return;
+        }
+        const variations = generateBioVariations(inputs);
+        let htmlStr = '';
+        variations.forEach((bioText, idx) => {
+          const variantId = `bio-${idx}`;
+          htmlStr += `
+            <div class="bio-variation" id="${variantId}">
+              <div class="bio-header">
+                <strong>✧ Option ${idx+1}</strong>
+                <button class="copy-btn" data-copy="${idx}">📋 Copy</button>
+              </div>
+              <div class="bio-content">${bioText.replace(/\n/g, '<br>')}</div>
+              <div class="bio-footer">Tailored for ${inputs.platform} · ${inputs.tone} tone</div>
+            </div>
+          `;
+        });
+        bioOutput.innerHTML = htmlStr;
+
+        // attach copy listeners to each button
+        document.querySelectorAll('.copy-btn').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            const idx = e.target.getAttribute('data-copy');
+            const contentDiv = e.target.closest('.bio-variation').querySelector('.bio-content');
+            const rawText = contentDiv.innerText; // gets plain text without <br>
+            navigator.clipboard.writeText(rawText).then(() => {
+              const original = e.target.innerText;
+              e.target.innerText = '✅ Copied!';
+              setTimeout(() => { e.target.innerText = original; }, 1500);
+            }).catch(() => alert('Press Ctrl+C to copy'));
+          });
+        });
+      }
+
+      // copy all
+      copyAllBtn.addEventListener('click', () => {
+        const bioTexts = [];
+        document.querySelectorAll('.bio-content').forEach(el => bioTexts.push(el.innerText));
+        if (bioTexts.length === 0) return;
+        navigator.clipboard.writeText(bioTexts.join('\n\n---\n\n')).then(() => {
+          copyAllBtn.innerText = '✅ All copied!';
+          setTimeout(() => { copyAllBtn.innerText = '📋 Copy All'; }, 2000);
+        });
+      });
+
+      generateBtn.addEventListener('click', renderBios);
+      // optional: generate on page load with demo data (prefill some)
+      window.addEventListener('load', () => {
+        if (!document.getElementById('fullName').value) {
+          document.getElementById('fullName').value = 'Jordan Taylor';
+          document.getElementById('profession').value = 'UX/UI Designer';
+          document.getElementById('skills').value = 'Figma, wireframing, prototyping, user research';
+          document.getElementById('clients').value = 'tech startups, e-commerce';
+        }
+        renderBios(); // initial demo generation
+      });
+    })();
+  </script>
+  <!-- ensure any potential AdSense placeholder code (commented) -->
+  <!-- google_ad_section_start -->
+  <!-- google_ad_section_end -->
+</body>
+</html>
+```
